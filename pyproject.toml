@@ -8,7 +8,7 @@ version = "1.0.0"
 description = "Find every process a given process started, injected into or handed work to, from Sysmon XML event logs"
 readme = "README.md"
 license = { file = "LICENSE" }
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 dependencies = []
 keywords = ["sysmon", "threat-hunting", "dfir", "process-tree", "windows-events"]
 classifiers = [

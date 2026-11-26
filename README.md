@@ -17,7 +17,7 @@ of those processes to a CSV and prints the tree.
 ```
 
 It is a single file, `process_tree.py`, and uses only the Python standard
-library (Python 3.8 or newer). Nothing to install.
+library (Python 3.10 or newer). Nothing to install.
 
 ## Quick start
 
