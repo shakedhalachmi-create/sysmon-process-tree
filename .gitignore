@@ -1,0 +1,18 @@
+# outputs of the tool
+process_tree_*.csv
+*_nodes.csv
+
+# event logs - keep real data out of the repository
+*.xml
+*.evtx
+!examples/*.xml
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/

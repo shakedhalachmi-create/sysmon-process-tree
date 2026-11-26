@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sysmon-process-tree"
+version = "1.0.0"
+description = "Find every process a given process started, injected into or handed work to, from Sysmon XML event logs"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.8"
+dependencies = []
+keywords = ["sysmon", "threat-hunting", "dfir", "process-tree", "windows-events"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Security",
+]
+
+[project.scripts]
+process-tree = "process_tree:main"
+
+[tool.setuptools]
+py-modules = ["process_tree"]

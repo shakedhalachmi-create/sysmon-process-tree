@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Synthetic Sysmon events for trying out process_tree.py (no real data).
+  Story:
+    10:00:00  explorer.exe [1000] starts evil.exe [2000]
+    10:00:05  evil.exe writes C:\Users\Public\stage2.exe
+    10:00:10  evil.exe starts cmd.exe [2100], which starts whoami.exe [2200]
+    10:00:20  evil.exe injects a thread into notepad.exe [3000]
+    10:00:25  notepad.exe connects to 203.0.113.7:443
+    10:00:30  explorer.exe starts chrome.exe [6000]   (unrelated - not in the tree)
+    10:01:00  svchost.exe [4000] starts C:\Users\Public\stage2.exe [5000]
+              (the file evil.exe dropped -> "file-run" link)
+-->
+<Events>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" Guid="{5770385f-c22a-43e0-bf4c-06f5698ffbd9}" />
+      <EventID>3</EventID><Version>5</Version><Level>4</Level><Task>3</Task><Opcode>0</Opcode>
+      <Keywords>0x8000000000000000</Keywords>
+      <TimeCreated SystemTime="2024-01-01T09:59:00.0000000Z" />
+      <EventRecordID>100</EventRecordID>
+      <Execution ProcessID="1500" ThreadID="1600" />
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>LAB-PC</Computer>
+      <Security UserID="S-1-5-18" />
+    </System>
+    <EventData>
+      <Data Name="UtcTime">2024-01-01 09:59:00.000</Data>
+      <Data Name="ProcessGuid">{aaaaaaaa-0000-0000-3000-000000000000}</Data>
+      <Data Name="ProcessId">3000</Data>
+      <Data Name="Image">C:\Windows\System32\notepad.exe</Data>
+      <Data Name="Protocol">tcp</Data>
+      <Data Name="Initiated">true</Data>
+      <Data Name="SourceIp">10.0.0.5</Data>
+      <Data Name="SourcePort">50000</Data>
+      <Data Name="DestinationIp">198.51.100.1</Data>
+      <Data Name="DestinationPort">80</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" Guid="{5770385f-c22a-43e0-bf4c-06f5698ffbd9}" />
+      <EventID>1</EventID><Version>5</Version><Level>4</Level><Task>1</Task><Opcode>0</Opcode>
+      <Keywords>0x8000000000000000</Keywords>
+      <TimeCreated SystemTime="2024-01-01T10:00:00.0000000Z" />
+      <EventRecordID>101</EventRecordID>
+      <Execution ProcessID="1500" ThreadID="1600" />
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>LAB-PC</Computer>
+      <Security UserID="S-1-5-18" />
+    </System>
+    <EventData>
+      <Data Name="UtcTime">2024-01-01 10:00:00.000</Data>
+      <Data Name="ProcessGuid">{aaaaaaaa-0000-0000-2000-000000000000}</Data>
+      <Data Name="ProcessId">2000</Data>
+      <Data Name="Image">C:\Users\Public\Downloads\evil.exe</Data>
+      <Data Name="CommandLine">"C:\Users\Public\Downloads\evil.exe"</Data>
+      <Data Name="User">LAB-PC\user</Data>
+      <Data Name="ParentProcessGuid">{aaaaaaaa-0000-0000-1000-000000000000}</Data>
+      <Data Name="ParentProcessId">1000</Data>
+      <Data Name="ParentImage">C:\Windows\explorer.exe</Data>
+      <Data Name="ParentCommandLine">C:\Windows\Explorer.EXE</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" Guid="{5770385f-c22a-43e0-bf4c-06f5698ffbd9}" />
+      <EventID>11</EventID><Version>2</Version><Level>4</Level><Task>11</Task><Opcode>0</Opcode>
+      <Keywords>0x8000000000000000</Keywords>
+      <TimeCreated SystemTime="2024-01-01T10:00:05.0000000Z" />
+      <EventRecordID>102</EventRecordID>
+      <Execution ProcessID="1500" ThreadID="1600" />
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>LAB-PC</Computer>
+      <Security UserID="S-1-5-18" />
+    </System>
+    <EventData>
+      <Data Name="UtcTime">2024-01-01 10:00:05.000</Data>
+      <Data Name="ProcessGuid">{aaaaaaaa-0000-0000-2000-000000000000}</Data>
+      <Data Name="ProcessId">2000</Data>
+      <Data Name="Image">C:\Users\Public\Downloads\evil.exe</Data>
+      <Data Name="TargetFilename">C:\Users\Public\stage2.exe</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" Guid="{5770385f-c22a-43e0-bf4c-06f5698ffbd9}" />
+      <EventID>1</EventID><Version>5</Version><Level>4</Level><Task>1</Task><Opcode>0</Opcode>
+      <Keywords>0x8000000000000000</Keywords>
+      <TimeCreated SystemTime="2024-01-01T10:00:10.0000000Z" />
+      <EventRecordID>103</EventRecordID>
+      <Execution ProcessID="1500" ThreadID="1600" />
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>LAB-PC</Computer>
+      <Security UserID="S-1-5-18" />
+    </System>
+    <EventData>
+      <Data Name="UtcTime">2024-01-01 10:00:10.000</Data>
+      <Data Name="ProcessGuid">{aaaaaaaa-0000-0000-2100-000000000000}</Data>
+      <Data Name="ProcessId">2100</Data>
+      <Data Name="Image">C:\Windows\System32\cmd.exe</Data>
+      <Data Name="CommandLine">cmd.exe /c whoami</Data>
+      <Data Name="ParentProcessGuid">{aaaaaaaa-0000-0000-2000-000000000000}</Data>
+      <Data Name="ParentProcessId">2000</Data>
+      <Data Name="ParentImage">C:\Users\Public\Downloads\evil.exe</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" Guid="{5770385f-c22a-43e0-bf4c-06f5698ffbd9}" />
+      <EventID>1</EventID><Version>5</Version><Level>4</Level><Task>1</Task><Opcode>0</Opcode>
+      <Keywords>0x8000000000000000</Keywords>
+      <TimeCreated SystemTime="2024-01-01T10:00:11.0000000Z" />
+      <EventRecordID>104</EventRecordID>
+      <Execution ProcessID="1500" ThreadID="1600" />
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>LAB-PC</Computer>
+      <Security UserID="S-1-5-18" />
+    </System>
+    <EventData>
+      <Data Name="UtcTime">2024-01-01 10:00:11.000</Data>
+      <Data Name="ProcessGuid">{aaaaaaaa-0000-0000-2200-000000000000}</Data>
+      <Data Name="ProcessId">2200</Data>
+      <Data Name="Image">C:\Windows\System32\whoami.exe</Data>
+      <Data Name="CommandLine">whoami</Data>
+      <Data Name="ParentProcessGuid">{aaaaaaaa-0000-0000-2100-000000000000}</Data>
+      <Data Name="ParentProcessId">2100</Data>
+      <Data Name="ParentImage">C:\Windows\System32\cmd.exe</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" Guid="{5770385f-c22a-43e0-bf4c-06f5698ffbd9}" />
+      <EventID>8</EventID><Version>2</Version><Level>4</Level><Task>8</Task><Opcode>0</Opcode>
+      <Keywords>0x8000000000000000</Keywords>
+      <TimeCreated SystemTime="2024-01-01T10:00:20.0000000Z" />
+      <EventRecordID>105</EventRecordID>
+      <Execution ProcessID="1500" ThreadID="1600" />
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>LAB-PC</Computer>
+      <Security UserID="S-1-5-18" />
+    </System>
+    <EventData>
+      <Data Name="UtcTime">2024-01-01 10:00:20.000</Data>
+      <Data Name="SourceProcessGuid">{aaaaaaaa-0000-0000-2000-000000000000}</Data>
+      <Data Name="SourceProcessId">2000</Data>
+      <Data Name="SourceImage">C:\Users\Public\Downloads\evil.exe</Data>
+      <Data Name="TargetProcessGuid">{aaaaaaaa-0000-0000-3000-000000000000}</Data>
+      <Data Name="TargetProcessId">3000</Data>
+      <Data Name="TargetImage">C:\Windows\System32\notepad.exe</Data>
+      <Data Name="NewThreadId">3100</Data>
+      <Data Name="StartAddress">0x00007FF600001000</Data>
+      <Data Name="StartModule">-</Data>
+      <Data Name="StartFunction">-</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" Guid="{5770385f-c22a-43e0-bf4c-06f5698ffbd9}" />
+      <EventID>3</EventID><Version>5</Version><Level>4</Level><Task>3</Task><Opcode>0</Opcode>
+      <Keywords>0x8000000000000000</Keywords>
+      <TimeCreated SystemTime="2024-01-01T10:00:25.0000000Z" />
+      <EventRecordID>106</EventRecordID>
+      <Execution ProcessID="1500" ThreadID="1600" />
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>LAB-PC</Computer>
+      <Security UserID="S-1-5-18" />
+    </System>
+    <EventData>
+      <Data Name="UtcTime">2024-01-01 10:00:25.000</Data>
+      <Data Name="ProcessGuid">{aaaaaaaa-0000-0000-3000-000000000000}</Data>
+      <Data Name="ProcessId">3000</Data>
+      <Data Name="Image">C:\Windows\System32\notepad.exe</Data>
+      <Data Name="Protocol">tcp</Data>
+      <Data Name="Initiated">true</Data>
+      <Data Name="SourceIp">10.0.0.5</Data>
+      <Data Name="SourcePort">50001</Data>
+      <Data Name="DestinationIp">203.0.113.7</Data>
+      <Data Name="DestinationPort">443</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" Guid="{5770385f-c22a-43e0-bf4c-06f5698ffbd9}" />
+      <EventID>1</EventID><Version>5</Version><Level>4</Level><Task>1</Task><Opcode>0</Opcode>
+      <Keywords>0x8000000000000000</Keywords>
+      <TimeCreated SystemTime="2024-01-01T10:00:30.0000000Z" />
+      <EventRecordID>107</EventRecordID>
+      <Execution ProcessID="1500" ThreadID="1600" />
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>LAB-PC</Computer>
+      <Security UserID="S-1-5-18" />
+    </System>
+    <EventData>
+      <Data Name="UtcTime">2024-01-01 10:00:30.000</Data>
+      <Data Name="ProcessGuid">{aaaaaaaa-0000-0000-6000-000000000000}</Data>
+      <Data Name="ProcessId">6000</Data>
+      <Data Name="Image">C:\Program Files\Google\Chrome\Application\chrome.exe</Data>
+      <Data Name="CommandLine">"C:\Program Files\Google\Chrome\Application\chrome.exe"</Data>
+      <Data Name="ParentProcessGuid">{aaaaaaaa-0000-0000-1000-000000000000}</Data>
+      <Data Name="ParentProcessId">1000</Data>
+      <Data Name="ParentImage">C:\Windows\explorer.exe</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" Guid="{5770385f-c22a-43e0-bf4c-06f5698ffbd9}" />
+      <EventID>1</EventID><Version>5</Version><Level>4</Level><Task>1</Task><Opcode>0</Opcode>
+      <Keywords>0x8000000000000000</Keywords>
+      <TimeCreated SystemTime="2024-01-01T10:01:00.0000000Z" />
+      <EventRecordID>108</EventRecordID>
+      <Execution ProcessID="1500" ThreadID="1600" />
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>LAB-PC</Computer>
+      <Security UserID="S-1-5-18" />
+    </System>
+    <EventData>
+      <Data Name="UtcTime">2024-01-01 10:01:00.000</Data>
+      <Data Name="ProcessGuid">{aaaaaaaa-0000-0000-5000-000000000000}</Data>
+      <Data Name="ProcessId">5000</Data>
+      <Data Name="Image">C:\Users\Public\stage2.exe</Data>
+      <Data Name="CommandLine">C:\Users\Public\stage2.exe --run</Data>
+      <Data Name="ParentProcessGuid">{aaaaaaaa-0000-0000-4000-000000000000}</Data>
+      <Data Name="ParentProcessId">4000</Data>
+      <Data Name="ParentImage">C:\Windows\System32\svchost.exe</Data>
+    </EventData>
+  </Event>
+</Events>
